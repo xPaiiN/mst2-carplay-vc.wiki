@@ -1,0 +1,6 @@
+- **Fake head units.** The scripts run on a PC against a fake root (`CPVC_ROOT`) with a real `runHMI.sh` and `iap2.cfg`. Supported and refused combinations (versions, variants, train names) are run through install, status, logs and uninstall, including the "already installed", "partial install", "v1 present" and "older build present" cases.
+- **Real dumps.** Detection and the shadow classes are checked against the files of every unit dump we have (ZR and PQ, EU, NA and CN). The build fails if a shadow class doesn't fit the stock classes of a supported HMI.
+- **Failures on purpose.** Steps are made to fail (for example a copy that fails or a damaged backup) and the test checks that the rollback leaves the unit exactly as before.
+- **Mutation tests.** The scripts and the bridge are deliberately broken in many small ways (wrong region, destination on CN, PQ treated as ZR, missing guard, refresh on every tick, and so on). Each broken version must make at least one test fail. That shows the tests really check the behavior and are not blind.
+- **Bytecode checks.** No direct `setContent` call in any class, class major version 48, PQ shadow compared method by method with the stock classes.
+- **In the car.** ZR, EU, H29.344.66, installed several times with debug and without, several reboots, source changes, Share to External Maps.
